@@ -1,0 +1,30 @@
+# Entornos y secretos locales
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python / uv
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Herramientas de calidad y pruebas
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+
+# IDEs y archivos locales
+.idea/
+.vscode/
+*.log
+*.sqlite
+*.sqlite3

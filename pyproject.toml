@@ -1,0 +1,56 @@
+[project]
+name = "store-api"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.0",
+    "google-cloud-storage>=3.17.2",
+    "google-genai>=3.6.1",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic-settings>=2.16.3",
+    "pydantic[email]>=2.14.4",
+    "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+# --- FastAPI ---
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+# --- Ruff (Global) ---
+[tool.ruff]
+extend-exclude = ["alembic/versions"]
+
+# --- Linter ---
+[tool.ruff.lint]
+extend-select = [
+    "FAST", # flake8-fastapi
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+# --- Formatter ---
+[tool.ruff.format]
+docstring-code-format = true
+
+# --- Tests ---
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
